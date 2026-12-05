@@ -1,70 +1,122 @@
-# Getting Started with Create React App
+# Tax Alpha
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+This folder is the Tax Alpha web app, a Create React App from 2022. The README at the repository root is the same guide. Commands below run in this directory (`client/tax-alpha-v1`).
 
-## Available Scripts
+Tax Alpha is a single-page marketing site for an Indian tax and compliance practice. It presents GST, income-tax return (ITR), TDS, accounting and bookkeeping, company (MSME / UDYAM) registration, and export-oriented filing, each with a starting price in rupees, and asks the visitor for a mobile number and an optional referral code.
 
-In the project directory, you can run:
+This is an early-stage project from 2022. `package.json` is version `0.1.0`. The footer reads “Copyright © 2022 Tax Alpha Pvt. Ltd.” The git history runs from the initial commit on 21 August 2022 through the last commit on 3 September 2022. It is a portfolio snapshot of the site as it stood then.
 
-### `npm start`
+## What you see on the page
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+`App` renders one `Home` screen. There is no router and no second page.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+1. **Header.** Logo plus the labels Home, Services, FAQ, Notices, and Contact Us. Services opens a CSS dropdown for GST, ITR, TDS, Accounting and Book Keeping, Company Registration, and Export. A hamburger toggles a `responsive` class on the bar. The labels are plain text: they do not route, scroll, or open a page.
+2. **Slogan.** “Accurate | Accredited | Affordable”.
+3. **Promo carousel.** `react-simple-image-slider` auto-plays three images (a referral photo, a refer-and-earn graphic, and a ₹50-off graphic). The lead form sits under the slider.
+4. **Contact band.** Copy about connecting for tax filing and tax savings, WhatsApp and email images, and the lead form again.
+5. **Service accordion.** Heading “We have range of services for your taxation problems”. Six rows expand to plan cards (what’s included, a struck-through previous price, the current price). At most one row is open. The lead form sits at the bottom of an open row.
+6. **Testimonials.** The heading on the page is “Testinomials”. The slider repeats the three promo images. There are no written reviews in the source.
+7. **Footer.** Column labels for services, about, terms, FAQs, privacy, notices, glossary, news, and contact, plus the contact line on the page: `support@taxalpha.in` and `+91 8959040813`. The labels are not links.
 
-### `npm test`
+The lead form (`src/components/Submit.js`) has a mobile-number field, an optional referral-code field, and a submit button. The offer line is “Share Your Details Below | Enjoy ₹ 50 off on fees for first time”. Both inputs are fixed to `value=""`, and the button has no submit handler. Typing does not change the fields, and nothing is sent anywhere.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Service catalog
 
-### `npm run build`
+Prices are hardcoded in `src/components/data.js` and shown when an accordion row is open.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+| Area | Plan | Price |
+| --- | --- | --- |
+| GST | Registration (obtain a GSTIN) | ₹999 (was ₹1,599) |
+| GST | Nil return (nil GSTR-3B and GSTR-1) | ₹249 per month (was ₹499) |
+| GST | Monthly return for a normal dealer (GSTR-1, GSTR-3B, ITC matching) | ₹999 per month (was ₹1,599) |
+| GST | Composition scheme (quarterly CMP-08) | ₹749 per quarter (was ₹1,599) |
+| GST | GSTR-9 annual return for a normal dealer | ₹4,499 per year (was ₹5,599) |
+| GST | Annual return for a composition dealer (GSTR-9A and GSTR-4) | ₹2,999 per year (was ₹3,999) |
+| ITR | One salary and one house property | ₹499 per year (was ₹799) |
+| ITR | More than one salary and more than one house property | ₹949 per year (was ₹1,499) |
+| ITR | Capital gains, plus salary, house property, other sources, exempt income | ₹1,799 per year (was ₹2,499) |
+| ITR | Business / professional / freelancer, non-audit, no balance sheet or P&L | ₹1,499 per year (was ₹1,999) |
+| ITR | Same, with balance sheet and P&L | ₹1,999 per year (was ₹2,499) |
+| ITR | Capital gains plus business / professional, with balance sheet and P&L | ₹2,999 per year (was ₹3,999) |
+| Accounting | Accounting and bookkeeping | ₹999 per month (was ₹1,599) |
+| TDS | TDS return filing | ₹999 per quarter per return (was ₹1,599) |
+| Company | MSME / UDYAM registration | ₹999 (was ₹1,599) |
+| Export | Return filing for an export-oriented business | ₹2,500 (was ₹3,999) |
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+`src/components/Services.js` is a second layout of those six areas as a card grid (GST and ITR from ₹499, accounting and TDS from ₹999, company registration from ₹999, export from ₹2,500). `Home` imports it and does not render it. The accordion is the catalog on the page.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Tech stack
 
-### `npm run eject`
+- **React 18.2** and **React DOM 18** (`ReactDOM.createRoot` in `src/index.js`).
+- **Create React App 5** via `react-scripts` 5.0.1. The app has not been ejected.
+- **Material UI 5** (`@mui/material`, `@mui/icons-material`, `@mui/styles`) and **Emotion**. `Header.js` imports `TextField` and `ArrowDropDownIcon`. Those components are not placed in the JSX. The bar on the page is custom CSS.
+- **react-bootstrap** (`Image` on each accordion row).
+- **react-simple-image-slider** for both carousels.
+- **Firebase 9.9.3** is a dependency and is not imported under `src/`. There is no `initializeApp` call and no Firebase web config in the repo. `firebase.json` publishes the `build` directory, and `.firebaserc` sets the default project id to `taxalpha-44c73`. That id is a project name, not an API key.
+- **better-react-carousel** and **carousel-react-rcdev** are dependencies. No component imports them.
+- **Testing Library** and **web-vitals**, left from Create React App. `App.test.js` still searches for “learn react”, which this page does not render, so the default test fails on that assertion.
+- Styling is plain CSS in `src/css/`, one file per section.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Folder structure
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```
+client/tax-alpha-v1/
+├── package.json
+├── package-lock.json
+├── firebase.json              # Hosting; public directory is "build"
+├── .firebaserc                # default project id: taxalpha-44c73
+├── .firebase/                 # Hosting upload cache from a 2022 deploy
+├── public/                    # index.html (title "Tax Alpha"), icons, manifest
+└── src/
+    ├── index.js               # createRoot, StrictMode, reportWebVitals
+    ├── App.js                 # renders Home
+    ├── App.test.js            # leftover Create React App test
+    ├── components/
+    │   ├── Home.js            # page composition
+    │   ├── Header.js          # top bar
+    │   ├── Slogan.js
+    │   ├── Info.js            # promo slider + lead form
+    │   ├── Ad.js              # contact band + lead form
+    │   ├── Submit.js          # mobile + referral fields
+    │   ├── Accordian.js       # one-open accordion
+    │   ├── AccordionItem.js
+    │   ├── ServiceCardsArray.js
+    │   ├── ServiceCard.js
+    │   ├── CardIncludes.js
+    │   ├── data.js            # catalog: copy, prices, and some inline images
+    │   ├── Testinomials.js
+    │   ├── Footer.js
+    │   ├── Services.js            # card grid; imported, not rendered
+    │   ├── ServicesAccordians.js  # not imported by the page
+    │   ├── images.js              # unused URL list
+    │   └── utils/content.js       # unused placeholder accordion copy
+    ├── css/                   # Header, Slogan, Info, Ad, Submit, Accordion, cards, Footer, …
+    └── *.png, *.jpg, *.svg    # logo, service icons, WhatsApp, email, promo art
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+`data.js` inlines JPEG and PNG image data for the TDS, company, and export rows. `public/manifest.json` still has the Create React App sample name. `build/` is gitignored. `.firebase/hosting.YnVpbGQ.cache` is a filename-and-hash list from a Hosting upload on 2 September 2022. It does not contain keys.
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## How to run
 
-## Learn More
+```bash
+npm install
+npm start
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+The dev server is [http://localhost:3000](http://localhost:3000).
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+```bash
+npm test          # CRA test runner; the checked-in test expects "learn react"
+npm run build     # production bundle in ./build
+```
 
-### Code Splitting
+`react-scripts` 5.0.1 is the 2022 toolchain this folder was written with. It was used with Node 14 and Node 16. On a current Node release, `npm install` or `npm start` can fail. If it does, run the same commands under Node 16.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+Hosting, if you have the Firebase CLI and access to project `taxalpha-44c73`:
 
-### Analyzing the Bundle Size
+```bash
+npm run build
+npx firebase deploy --only hosting
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+No Firebase web config is committed, and the React code never reads one. Deploying Hosting publishes the static bundle only. There is no backend in this folder to configure.
